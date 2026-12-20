@@ -253,7 +253,7 @@ repo มี 4 ไฟล์ (README, game.js, index.html, qa-harness.js) — ไ�
 
 1. **ไม่มี browser GUI** — canvas วาด (`drawBack/drawTile/drawPlayer/...`) ตรวจโดยอ่านโค้ด + stub context เท่านั้น; ไม่มี visual QA/screenshot
 2. **เสียง (WebAudio) ไม่ได้ทดสอบ** — Node ไม่มี AudioContext; `audio()` guard ด้วย try/catch → คืน null
-3. **Gamepad / pointer / fullscreen / resize / CSS layout** — เป็น browser-only; ไม่ได้Exercise
+3. **Gamepad / pointer / fullscreen / resize / CSS layout** — เป็น browser-only; ไม่ได้ทดสอบ
 4. **ต่างเครื่อง**: ผู้ส่ง pre-check บน Node v24.18.0 · ผมรัน Node v24.14.1 (Linux) — ผล 36/36 ตรงกัน
 5. **ไม่ประเมิน difficulty/fairness** — บอทใช้ god mode + วาร์ป (harness design)
 6. **ไม่ได้รีวิวความเหมาะสมเชิงดีไซน์/ศิลป์** — เกม hobby ~1,900 บรรทัด รีวิวตามสัดส่วน
