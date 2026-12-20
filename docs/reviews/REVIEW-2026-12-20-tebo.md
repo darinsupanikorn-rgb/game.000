@@ -14,7 +14,7 @@
 ## 0. Verdict
 
 > ## ✅ ผ่านแบบมีเงื่อนไข — PASS WITH CONDITIONS
-> **Critical 0 · High 0 · Medium 3 · Low 12 · QA 2**
+> **Critical 0 · High 0 · Medium 3 · Low 12 · QA 2** *(Q-01 = Medium · Q-02 = Low)*
 
 เกม **เล่นได้จริงในระดับ logic**: boot ได้, ผ่านด่านได้, บอสตายได้, มินิเกมจบได้, ตกเหว → over → กลับแดชบอร์ดได้ — ทุกอย่างรันบน `game.js` ตัวจริง (ไม่ใช่ mock)
 
