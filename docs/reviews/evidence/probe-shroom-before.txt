@@ -1,0 +1,20 @@
+$ node docs/reviews/evidence/probe_shroom.js /tmp/game_base_58156e3.js   # base 58156e3
+shroom trace (every 5th):
+0:x=80.8,vx=0.8
+5:x=84.8,vx=0.8
+10:x=88.8,vx=0.8
+15:x=92.8,vx=0.8
+20:x=96.8,vx=0.8
+25:x=100.8,vx=0.8
+30:x=104.8,vx=0.8
+35:x=108.8,vx=0.8
+40:x=112.8,vx=0.8
+45:x=113.99,vx=0
+50:x=113.99,vx=0
+55:x=113.99,vx=0
+60:x=113.99,vx=0
+65:x=113.99,vx=0
+70:x=113.99,vx=0
+75:x=113.99,vx=0
+final: { x: 113.99, y: 194, vx: 0, vy: 0, type: 'shroom', got: false }
+exit=0

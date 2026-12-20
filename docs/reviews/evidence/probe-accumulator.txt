@@ -1,0 +1,32 @@
+$ node docs/reviews/evidence/probe_acc.js   # frame() accumulator math (game.js:1401-1410)
+--- slow device: 10 fps (dt=100ms) for 8 frames, then back to 60 fps (16.7ms) for 6 frames ---
+{"dt":100,"steps":5,"acc":16.7}
+{"dt":100,"steps":5,"acc":33.3}
+{"dt":100,"steps":5,"acc":50}
+{"dt":100,"steps":5,"acc":66.7}
+{"dt":100,"steps":5,"acc":83.3}
+{"dt":100,"steps":5,"acc":100}
+{"dt":100,"steps":5,"acc":116.7}
+{"dt":100,"steps":5,"acc":133.3}
+{"dt":16.7,"steps":5,"acc":66.7}
+{"dt":16.7,"steps":5,"acc":0.1}
+{"dt":16.7,"steps":1,"acc":0.1}
+{"dt":16.7,"steps":1,"acc":0.1}
+{"dt":16.7,"steps":1,"acc":0.2}
+{"dt":16.7,"steps":1,"acc":0.2}
+--- with clamp (after patch): ---
+{"dt":100,"steps":4,"acc":16.7}
+{"dt":100,"steps":4,"acc":16.7}
+{"dt":100,"steps":4,"acc":16.7}
+{"dt":100,"steps":4,"acc":16.7}
+{"dt":100,"steps":4,"acc":16.7}
+{"dt":100,"steps":4,"acc":16.7}
+{"dt":100,"steps":4,"acc":16.7}
+{"dt":100,"steps":4,"acc":16.7}
+{"dt":16.7,"steps":2,"acc":0}
+{"dt":16.7,"steps":1,"acc":0.1}
+{"dt":16.7,"steps":1,"acc":0.1}
+{"dt":16.7,"steps":1,"acc":0.1}
+{"dt":16.7,"steps":1,"acc":0.2}
+{"dt":16.7,"steps":1,"acc":0.2}
+exit=0

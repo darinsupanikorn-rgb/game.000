@@ -1,0 +1,8 @@
+$ node docs/reviews/evidence/probe_hearts.js /tmp/game_base_58156e3.js   # base 58156e3
+lives=1 hearts="♥♡♡" length=3
+lives=2 hearts="♥♥♡" length=3
+lives=3 hearts="♥♥♥" length=3
+lives=4 hearts="♥♥♥" length=3
+lives=5 hearts="♥♥♥" length=3
+hLevel=ด่าน 1 — ทุ่งผักกาด | hPow=[ปืน]
+exit=0
