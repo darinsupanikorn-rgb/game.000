@@ -87,7 +87,6 @@ function readInput() {
     ax = dz(p.axes[0] || 0);
     if (padBtn(p, 15)) ax = -1;
     if (padBtn(p, 14)) ax = 1;
-    if (padBtn(p, 15)) ax = -1;
   }
   let kb = 0;
   if (keys.ArrowLeft || keys.KeyA) kb = -1;
@@ -322,7 +321,6 @@ function killPlayer(fell) {
   if (!fell) { player.vy = -6; }
   lives--; combo = 0; comboT = 0;
   sfx('over');
-  setTimeout(() => {}, 0);
   if (lives <= 0) { screen = 'over'; }
   else { loadLevel(lvl); msg = 'เหลือ ' + lives + ' ชีวิต!'; msgT = 120; }
 }
@@ -496,7 +494,7 @@ function hitBoss(dmg) {
   if (!boss || !boss.alive || boss.ifr > 0) return;
   boss.hp -= (dmg || 1); boss.ifr = 50; score += 500;
   addCombo(boss.x + 14, boss.y);
-  popup(boss.x + 14, boss.y - 8, '-1!', '#ff5566');
+  popup(boss.x + 14, boss.y - 8, '-' + (dmg || 1) + '!', '#ff5566'); // REVIEW-FIX (P-04): โชว์ดาเมจจริง (spin = 2)
   sfx('bosshit'); rumble(200, 1); burst(boss.x + 14, boss.y + 10, '#ff5566', 12, 3);
   if (boss.hp <= 0) {
     boss.alive = false; score += 5000;
@@ -620,10 +618,9 @@ function updateEnemies() {
 function updateItems() {
   items.forEach(it => {
     if (it.rise > 0) { it.rise--; it.y -= 14 / 26; return; }
-    if (it.type === 'shroom') it.vx = 0.8;
+    if (it.type === 'shroom' && !it.vx) it.vx = 0.8; // REVIEW-FIX (P-02): ตั้งทิศครั้งเดียว ไม่ทับทุกเฟรม
     moveBody(it, true);
-    if (it.hitWall) it.vx = 0;
-    else if (it.type === 'shroom') it.vx = (it.vx < 0 ? -0.8 : 0.8);
+    if (it.hitWall) it.vx = (it.type === 'shroom') ? -it.vx : 0; // REVIEW-FIX (P-02): ชนกำแพงแล้วเด้งกลับ
     if (it.y > H + 40) it.got = true;
   });
   items = items.filter(i => !i.got);
@@ -766,7 +763,7 @@ function uiSync() {
   const X = wx => uOX + (wx - camX) * uS, Y = wy => uOY + wy * uS;
   // HUD
   let hearts = '';
-  for (let i = 0; i < 3; i++) hearts += i < lives ? '♥' : '♡';
+  for (let i = 0; i < Math.max(3, lives); i++) hearts += i < lives ? '♥' : '♡'; // REVIEW-FIX (P-01): lives รับได้ถึง 5 แต่เดิมวาดแค่ 3
   setTxt(uiEl('hHearts'), hearts);
   setTxt(uiEl('hScore'), 'SCORE ' + score);
   setTxt(uiEl('hCoins'), '● ' + coins);
@@ -1405,6 +1402,7 @@ function frame(ts) {
   let dt = ts - last; last = ts;
   if (dt > 250) dt = 250;
   acc += dt;
+  if (acc > STEP * 5) acc = STEP * 5; // REVIEW-FIX (P-03): clamp — กัน accumulator ค้างเมื่อเฟรมช้าเกิน 5 steps แล้วเกมเร่งตามหลัง
   let n = 0;
   while (acc >= STEP && n < 5) { step(); acc -= STEP; n++; }
   time++;

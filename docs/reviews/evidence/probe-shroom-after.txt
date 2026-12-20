@@ -1,0 +1,20 @@
+$ node docs/reviews/evidence/probe_shroom.js game.js   # after patch (PR head)
+shroom trace (every 5th):
+0:x=80.8,vx=0.8
+5:x=84.8,vx=0.8
+10:x=88.8,vx=0.8
+15:x=92.8,vx=0.8
+20:x=96.8,vx=0.8
+25:x=100.8,vx=0.8
+30:x=104.8,vx=0.8
+35:x=108.8,vx=0.8
+40:x=112.8,vx=0.8
+45:x=111.59,vx=-0.8
+50:x=107.59,vx=-0.8
+55:x=103.59,vx=-0.8
+60:x=99.59,vx=-0.8
+65:x=95.59,vx=-0.8
+70:x=91.59,vx=-0.8
+75:x=87.59,vx=-0.8
+final: { x: 84.39, y: 194, vx: -0.8, vy: 0, type: 'shroom', got: false }
+exit=0

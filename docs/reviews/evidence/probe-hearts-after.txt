@@ -1,0 +1,8 @@
+$ node docs/reviews/evidence/probe_hearts.js game.js   # after patch (PR head)
+lives=1 hearts="♥♡♡" length=3
+lives=2 hearts="♥♥♡" length=3
+lives=3 hearts="♥♥♥" length=3
+lives=4 hearts="♥♥♥♥" length=4
+lives=5 hearts="♥♥♥♥♥" length=5
+hLevel=ด่าน 1 — ทุ่งผักกาด | hPow=[ปืน]
+exit=0

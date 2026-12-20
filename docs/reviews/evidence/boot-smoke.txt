@@ -1,0 +1,12 @@
+$ node docs/reviews/evidence/probe_boot.js game.js   # after patch (PR head)
+ok   boot -> intro
+ok   intro auto-advances to play
+ok   frame() x900 without exception 
+ok   startMini -> mini
+ok   mini ticks
+ok   mini done after dur
+ok   mini advances to intro, screen=intro
+ok   reach flag -> clear, screen=clear
+ok   clear auto-advances, screen=play
+boot-smoke done
+exit=0
